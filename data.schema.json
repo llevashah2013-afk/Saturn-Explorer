@@ -1,0 +1,142 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "saturn-explorer-data-v2",
+  "title": "Saturn Explorer site data",
+  "type": "object",
+  "required": ["planet", "facts", "comparison", "rings", "ringsSummary", "moons", "interior", "missions", "quiz"],
+  "additionalProperties": false,
+  "properties": {
+    "planet": {
+      "type": "object",
+      "required": ["name", "orderFromSun", "massKg", "massEarthRatios", "equatorialDiameterKm", "polarDiameterKm", "radiusKm", "densityGCm3", "gravityMS2", "dayHours", "dayNote", "yearEarthYears", "distanceFromSunKm", "distanceFromSunAU", "cloudTemperatureC", "atmosphere", "axialTiltDeg", "moonsConfirmed", "moonsAsOf"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string"},
+        "orderFromSun": {"type": "integer", "minimum": 1, "maximum": 8},
+        "massKg": {"type": "string"},
+        "massEarthRatios": {"type": "string"},
+        "equatorialDiameterKm": {"type": "number", "minimum": 100000, "maximum": 200000},
+        "polarDiameterKm": {"type": "number", "minimum": 100000, "maximum": 200000},
+        "radiusKm": {"type": "number", "minimum": 50000, "maximum": 70000},
+        "densityGCm3": {"type": "number", "minimum": 0.1, "maximum": 5},
+        "gravityMS2": {"type": "number", "minimum": 1, "maximum": 100},
+        "dayHours": {"type": "number", "minimum": 1, "maximum": 24},
+        "dayNote": {"type": "string"},
+        "yearEarthYears": {"type": "number", "minimum": 1, "maximum": 500},
+        "distanceFromSunKm": {"type": "integer", "minimum": 1000000000, "maximum": 2000000000},
+        "distanceFromSunAU": {"type": "number", "minimum": 1, "maximum": 50},
+        "cloudTemperatureC": {"type": "integer", "minimum": -250, "maximum": 100},
+        "atmosphere": {
+          "type": "object",
+          "required": ["hydrogen", "helium", "methane"],
+          "additionalProperties": false,
+          "properties": {
+            "hydrogen": {"type": "string"},
+            "helium": {"type": "string"},
+            "methane": {"type": "string"}
+          }
+        },
+        "axialTiltDeg": {"type": "number", "minimum": 0, "maximum": 90},
+        "moonsConfirmed": {"type": "integer", "minimum": 1},
+        "moonsAsOf": {"type": "string"}
+      }
+    },
+    "facts": {"type": "array", "minItems": 8, "items": {"type": "string", "minLength": 10}},
+    "comparison": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["param", "saturn", "earth", "ratio"],
+        "additionalProperties": false,
+        "properties": {
+          "param": {"type": "string"},
+          "saturn": {"type": "string"},
+          "earth": {"type": "string"},
+          "ratio": {"type": "string"}
+        }
+      }
+    },
+    "rings": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["name", "rangeKm", "kind", "note"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "rangeKm": {"type": "string"},
+          "kind": {"type": "string"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "ringsSummary": {"type": "string"},
+    "moons": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["name", "tag", "desc", "fact", "diameterKm", "orbitKm", "orbitPeriod", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string"},
+          "tag": {"type": "string"},
+          "desc": {"type": "string"},
+          "fact": {"type": "string"},
+          "diameterKm": {"type": "number", "minimum": 1},
+          "orbitKm": {"type": "number", "minimum": 10000},
+          "orbitPeriod": {"type": "string"},
+          "source": {"type": "string"}
+        }
+      }
+    },
+    "interior": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["layer", "status", "note"],
+        "additionalProperties": false,
+        "properties": {
+          "layer": {"type": "string"},
+          "status": {"type": "string", "enum": ["установленный факт", "установленный факт (модель)", "гипотеза"]},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "missions": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["mission", "years", "status", "result"],
+        "additionalProperties": false,
+        "properties": {
+          "mission": {"type": "string"},
+          "years": {"type": "string"},
+          "status": {"type": "string"},
+          "result": {"type": "string"}
+        }
+      }
+    },
+    "quiz": {
+      "type": "array",
+      "minItems": 30,
+      "items": {
+        "type": "object",
+        "required": ["id", "level", "question", "answers", "correct", "explanation"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[emh][0-9]{2}$"},
+          "level": {"type": "string", "enum": ["easy", "medium", "hard"]},
+          "question": {"type": "string", "minLength": 8},
+          "answers": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}},
+          "correct": {"type": "integer", "minimum": 0},
+          "explanation": {"type": "string", "minLength": 10}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://llevashah2013-afk.github.io/Saturn-Explorer/sitemap.xml

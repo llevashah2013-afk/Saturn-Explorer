@@ -1,0 +1,14 @@
+{
+  "name": "saturn-explorer",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Интерактивный образовательный сайт о планете Сатурн",
+  "scripts": {
+    "test": "node --test tests/",
+    "serve": "python3 -m http.server 8000"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -4,11 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080b18">
-  <meta name="description" content="Интерактивный образовательный сайт о планете Сатурн: 3D-модель, кольца, спутники, факты и викторина.">
+  <meta name="description" content="Интерактивный образовательный сайт о планете Сатурн: 3D-модель, кольца, спутники, сравнение с Землёй и викторина.">
+  <link rel="canonical" href="https://llevashah2013-afk.github.io/Saturn-Explorer/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://llevashah2013-afk.github.io/Saturn-Explorer/">
+  <meta property="og:title" content="Saturn Explorer — путешествие к Сатурну">
+  <meta property="og:description" content="Интерактивный образовательный сайт о планете Сатурн: 3D-модель, кольца, спутники, факты и викторина.">
+  <meta property="og:image" content="https://llevashah2013-afk.github.io/Saturn-Explorer/og-image.svg">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Saturn Explorer — путешествие к Сатурну">
+  <meta name="twitter:description" content="Интерактивный образовательный сайт о планете Сатурн: 3D-модель, кольца, спутники, факты и викторина.">
   <title>SATURN EXPLORER — Путешествие к Сатурну</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script type="importmap">
     {
@@ -21,10 +32,11 @@
 </head>
 <body>
   <div class="stars" aria-hidden="true"></div>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
   <header class="topbar glass">
     <a class="brand" href="#home"><span class="brand-orb"></span><span>SATURN<span class="brand-light">EXPLORER</span></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
-    <nav id="mainNav">
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">☰</button>
+    <nav id="mainNav" aria-label="Основная навигация">
       <a href="#about">О планете</a>
       <a href="#rings">Кольца</a>
       <a href="#moons">Спутники</a>
@@ -68,12 +80,13 @@
       <div class="model-card glass">
         <div class="model-toolbar"><span class="live-dot"></span> 3D МОДЕЛЬ · САТУРН <span class="model-hint">Перетаскивание · Масштабирование</span></div>
         <div id="saturn3d" class="model-canvas"><div class="model-loading" id="modelLoading">Загрузка 3D-модели…</div></div>
-        <div class="model-caption"><span>Схематичная интерактивная модель, не в масштабе</span><button id="resetView" class="text-button">Сбросить вид ↺</button></div>
+        <div class="model-caption"><span>Схематичная интерактивная модель, не в масштабе</span><button id="resetView" class="text-button" type="button">Сбросить вид ↺</button></div>
       </div>
     </section>
 
     <section class="section-wrap info-cards" id="rings">
       <div class="section-heading"><span class="eyebrow">03 / ГЛАВНАЯ ОСОБЕННОСТЬ</span><h2>Кольца Сатурна</h2><p>Они огромны по ширине, но удивительно тонки по сравнению с ней.</p></div>
+      <div class="rings-scheme glass" id="ringsScheme"></div>
       <div class="three-grid">
         <article class="feature-card glass"><div class="feature-icon">◉</div><h3>Из чего состоят?</h3><p>В основном из водяного льда. Частицы отличаются по размеру: от мелкой пыли до крупных глыб.</p></article>
         <article class="feature-card glass"><div class="feature-icon">↔</div><h3>Насколько велики?</h3><p>Основная система колец простирается на сотни тысяч километров от планеты, но её вертикальная толщина обычно гораздо меньше.</p></article>
@@ -82,43 +95,49 @@
     </section>
 
     <section class="section-wrap moons-section" id="moons">
-      <div class="section-heading"><span class="eyebrow">04 / МИРЫ РЯДОМ</span><h2>Спутники Сатурна</h2><p>У Сатурна много известных спутников, и некоторые из них особенно необычны.</p></div>
-      <div class="moon-grid">
-        <article class="moon-card glass moon-titan"><div class="moon-visual titan-visual"></div><div class="moon-content"><span class="moon-tag">КРУПНЕЙШИЙ СПУТНИК</span><h3>Титан</h3><p>Обладает плотной атмосферой и озёрами и морями из жидких углеводородов на поверхности.</p></div></article>
-        <article class="moon-card glass"><div class="moon-visual enceladus-visual"></div><div class="moon-content"><span class="moon-tag">ЛЕДЯНОЙ МИР</span><h3>Энцелад</h3><p>Выбрасывает в космос струи водяного пара и ледяных частиц. Под его ледяной корой находится океан.</p></div></article>
-        <article class="moon-card glass"><div class="moon-visual mimas-visual"></div><div class="moon-content"><span class="moon-tag">НЕОБЫЧНЫЙ РЕЛЬЕФ</span><h3>Мимас</h3><p>Известен большим ударным кратером, из-за которого напоминает фантастическую космическую станцию.</p></div></article>
-      </div>
+      <div class="section-heading"><span class="eyebrow">04 / МИРЫ РЯДОМ</span><h2>Спутники Сатурна</h2><p>У Сатурна подтверждено более 280 спутников; здесь — восемь самых известных.</p></div>
+      <div class="moon-grid" id="moonGrid"></div>
     </section>
 
     <section class="section-wrap split-section" id="structure">
-      <div class="structure-visual glass"><div class="structure-planet"><span></span></div><div class="structure-note">Схема внутреннего строения</div></div>
-      <div class="split-copy"><span class="eyebrow">05 / ВНУТРИ ГИГАНТА</span><h2>Что скрывается<br>под облаками?</h2><p>У Сатурна нет твёрдой поверхности в привычном смысле. По мере погружения газ становится всё плотнее, а давление и температура растут.</p><ul class="clean-list"><li><b>Внешняя атмосфера</b><span>Облака водорода, гелия и примесей.</span></li><li><b>Глубокие слои</b><span>Водород постепенно переходит в жидкое состояние.</span></li><li><b>Внутренние области</b><span>Предположительно, плотное ядро из тяжёлых элементов.</span></li></ul></div>
+      <div class="structure-visual glass"><div class="structure-planet"><span></span></div><div class="structure-note">Схема внутреннего строения, не в масштабе</div></div>
+      <div class="split-copy"><span class="eyebrow">05 / ВНУТРИ ГИГАНТА</span><h2>Что скрывается<br>под облаками?</h2><p>У Сатурна нет твёрдой поверхности в привычном смысле. По мере погружения газ становится всё плотнее, а давление и температура растут. Ниже — установленные слои и гипотезы, по данным миссии Cassini.</p>
+      <ul class="clean-list" id="interiorList"></ul></div>
     </section>
 
     <section class="section-wrap facts-section" id="facts">
       <div class="section-heading"><span class="eyebrow">06 / КОРОТКО И ИНТЕРЕСНО</span><h2>Факты о Сатурне</h2></div>
-      <div class="facts-grid" id="factsGrid"><div class="fact-card glass"><strong>01</strong><p>Сатурн настолько лёгкий по средней плотности, что она меньше плотности воды.</p></div><div class="fact-card glass"><strong>02</strong><p>На Сатурне дуют очень сильные ветры, а в атмосфере возникают мощные штормы.</p></div><div class="fact-card glass"><strong>03</strong><p>На северном полюсе планеты наблюдается необычная облачная структура в форме шестиугольника.</p></div><div class="fact-card glass"><strong>04</strong><p>Кольца состоят из огромного количества отдельных частиц, движущихся вокруг планеты.</p></div></div>
+      <div class="facts-grid" id="factsGrid"></div>
     </section>
 
-    <section class="section-wrap data-section">
+    <section class="section-wrap data-section" id="data">
       <div class="section-heading"><span class="eyebrow">07 / СПРАВОЧНЫЕ ДАННЫЕ</span><h2>Сатурн в цифрах</h2></div>
-      <div class="table-wrap glass"><table><tbody id="planetData"><tr><th>Характеристика</th><th>Значение</th></tr><tr><td>Порядок от Солнца</td><td>6-я планета</td></tr><tr><td>Экваториальный диаметр</td><td>Около 120 500 км</td></tr><tr><td>Среднее расстояние от Солнца</td><td>Около 1,43 млрд км</td></tr><tr><td>Длительность года</td><td>Около 29,4 земного года</td></tr><tr><td>Длительность суток</td><td>Около 10,7 часа (оценка)</td></tr><tr><td>Основные компоненты атмосферы</td><td>Водород и гелий</td></tr><tr><td>Средняя температура верхних облаков</td><td>Около −140 °C</td></tr></tbody></table></div>
+      <p id="dataStatus" class="data-status" hidden role="status"></p>
+      <div class="table-wrap glass"><table><caption class="visually-hidden">Характеристики Сатурна</caption><thead><tr><th scope="col">Характеристика</th><th scope="col">Значение</th></tr></thead><tbody id="planetData"></tbody></table></div>
+      <div class="section-heading comparison-heading"><h2>Сравнение с Землёй</h2></div>
+      <div class="table-wrap glass"><table><caption class="visually-hidden">Сравнение Сатурна и Земли</caption><tbody id="comparisonData"></tbody></table></div>
     </section>
 
     <section class="section-wrap missions-section" id="missions">
-      <div class="mission-copy"><span class="eyebrow">08 / ИССЛЕДОВАНИЕ КОСМОСА</span><h2>Гости из глубин<br>Солнечной системы</h2><p>Сатурн изучали автоматические межпланетные станции. Самой известной стала миссия Cassini-Huygens: аппарат Cassini долго исследовал систему Сатурна, а зонд Huygens совершил посадку на Титан в 2005 году.</p><div class="mission-timeline"><div><b>1980–1981</b><span>Пролёты Voyager 1 и Voyager 2</span></div><div><b>2004–2017</b><span>Работа орбитального аппарата Cassini</span></div><div><b>2005</b><span>Посадка зонда Huygens на Титан</span></div></div></div>
+      <div class="mission-copy"><span class="eyebrow">08 / ИССЛЕДОВАНИЕ КОСМОСА</span><h2>Гости из глубин<br>Солнечной системы</h2><p>Сатурн изучали автоматические межпланетные станции. Самой известной стала миссия Cassini-Huygens: аппарат Cassini долго исследовал систему Сатурна, а зонд Huygens совершил посадку на Титан в 2005 году.</p>
+      <div class="mission-timeline" id="missionsTimeline"></div></div>
       <div class="mission-art glass"><div class="probe-orbit"></div><div class="probe-saturn"></div><div class="probe-label">CASSINI<br><small>MISSION</small></div></div>
     </section>
 
     <section class="section-wrap quiz-section" id="quiz">
-      <div class="section-heading centered"><span class="eyebrow">09 / ПРОВЕРЬ СЕБЯ</span><h2>Космическая викторина</h2><p>10 вопросов о Сатурне. Проверь, насколько хорошо ты изучил планету.</p></div>
-      <div class="quiz-card glass" id="quizCard"><div class="quiz-top"><span id="quizProgress">ВОПРОС 1 ИЗ 10</span><span id="quizScore">0 правильных</span></div><div class="progress-track"><div id="progressBar"></div></div><h3 id="questionText">Загрузка вопроса…</h3><div class="answers" id="answers"></div><p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p><button class="button button-primary quiz-next" id="nextQuestion" disabled>Следующий вопрос →</button></div>
+      <div class="section-heading centered"><span class="eyebrow">09 / ПРОВЕРЬ СЕБЯ</span><h2>Космическая викторина</h2><p>10 случайных вопросов о Сатурне из банка в 30 заданий, три уровня сложности.</p></div>
+      <div class="quiz-card glass" id="quizCard"><p class="quiz-hint">Загрузка викторины…</p></div>
     </section>
 
     <section class="section-wrap closing glass"><div class="closing-orb"></div><span class="eyebrow">КОНЕЦ ЭКСКУРСИИ — НАЧАЛО ИССЛЕДОВАНИЯ</span><h2>Космос ближе,<br>чем кажется.</h2><p>Продолжай изучать планеты, спутники и тайны нашей Солнечной системы.</p><a class="button button-primary" href="#home">Вернуться наверх ↑</a></section>
   </main>
 
-  <footer class="footer"><a class="brand" href="#home"><span class="brand-orb"></span><span>SATURN<span class="brand-light">EXPLORER</span></span></a><span>Образовательный проект о Сатурне</span><span>Научные значения приведены приблизительно.</span></footer>
-  <script type="module" src="script.js"></script>
+  <footer class="footer">
+    <a class="brand" href="#home"><span class="brand-orb"></span><span>SATURN<span class="brand-light">EXPLORER</span></span></a>
+    <span>Образовательный проект о Сатурне</span>
+    <span>Научные значения приведены приблизительно. <a href="sitemap.xml">Карта сайта</a></span>
+  </footer>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Вернуться в начало страницы">↑</button>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
