@@ -2,9 +2,11 @@
 
 Интерактивный образовательный сайт о планете Сатурн: 3D-модель, кольца, спутники, сравнение с Землёй, факты, миссии и викторина на 30 вопросов.
 
-Демо (стабильная версия 1.0): https://llevashah2013-afk.github.io/Saturn-Explorer/
+Демо (стабильная версия 2.0): https://llevashah2013-afk.github.io/Saturn-Explorer/
 
-> Версия 2.0 сейчас разрабатывается в ветке [`feature/saturn-explorer-v2`](../../tree/feature/saturn-explorer-v2). Публикация на Pages обновляется только по согласованию с владельцем.
+## Автор
+
+Проект создан и поддерживается **Левом Шахматовым** (GitHub: [llevashah2013-afk](https://github.com/llevashah2013-afk)).
 
 ## Возможности
 
@@ -69,4 +71,4 @@ node --test tests/   # требуется Node.js 18+
 
 ## Лицензия
 
-Лицензии пока нет — см. `docs/CONTRIBUTING.md`.
+Лицензии пока нет — см. `docs/CONTRIBUTING.md`. Авторство: Лев Шахматов.
